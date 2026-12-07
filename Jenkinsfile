@@ -59,9 +59,9 @@ pipeline {
           sh 'for fpr in $(gpg --list-keys --with-colons  | awk -F: \'/fpr:/ {print $10}\' | sort -u); do echo -e "5\ny\n" |  gpg --batch --command-fd 0 --expert --edit-key ${fpr} trust; done'
         }
         sh '''
-        mvn -B -fae clean install -DskipTests javadoc:aggregate \
+        ./mvnw -B -fae clean install -DskipTests javadoc:aggregate \
             -P dev,gpg-sign,central-deploy
-        mvn -B      deploy        -DskipTests -Dmaven.install.skip=true \
+        ./mvnw -B      deploy        -DskipTests -Dmaven.install.skip=true \
             -P dev,gpg-sign,central-deploy
         '''
       }
@@ -77,7 +77,7 @@ pipeline {
         sshagent(['projects-storage.eclipse.org-bot-ssh']) {
           sh '''
           DOCS_HOME=/home/data/httpd/download.eclipse.org/lyo/docs/all
-          VERSION=$(mvn -q \
+          VERSION=$(./mvnw -q \
             -Dexec.executable="echo" \
             -Dexec.args='${project.version}' \
             --non-recursive \
@@ -130,7 +130,7 @@ pipeline {
         sshagent(['projects-storage.eclipse.org-bot-ssh']) {
           sh '''
           DOCS_HOME=/home/data/httpd/download.eclipse.org/lyo/docs/all
-          VERSION=$(mvn -q \
+          VERSION=$(./mvnw -q \
             -Dexec.executable="echo" \
             -Dexec.args='${project.version}' \
             --non-recursive \
@@ -146,18 +146,28 @@ pipeline {
     }
   }
   post {
-    // send a mail on unsuccessful and fixed builds
-    unsuccessful { // means unstable || failure || aborted
-      emailext subject: 'Build $BUILD_STATUS $PROJECT_NAME #$BUILD_NUMBER!',
-      body: '''Check console output at $BUILD_URL to view the results.''',
-      recipientProviders: [culprits(), requestor()],
-      to: 'andrew+ham@berezovskyi.me'
+    unsuccessful {
+      script {
+        notifyBuild()
+      }
     }
-    fixed { // back to normal
-      emailext subject: 'Build $BUILD_STATUS $PROJECT_NAME #$BUILD_NUMBER!',
-      body: '''Check console output at $BUILD_URL to view the results.''',
-      recipientProviders: [culprits(), requestor()],
-      to: 'andrew+ham@berezovskyi.me'
+    fixed {
+      script {
+        notifyBuild()
+      }
     }
   }
+}
+
+def notifyBuild() {
+    if (env.BRANCH_NAME == 'main') {
+        build job: '/lyo-build-notify',
+            wait: false,
+            parameters: [
+                string(name: 'BUILD_STATUS', value: currentBuild.currentResult),
+                string(name: 'PROJECT_NAME', value: env.JOB_NAME),
+                string(name: 'BUILD_NUMBER', value: env.BUILD_NUMBER),
+                string(name: 'BUILD_URL', value: env.BUILD_URL)
+            ]
+    }
 }
