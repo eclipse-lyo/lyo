@@ -135,11 +135,6 @@
         <type>war</type>
       </dependency>
       <dependency>
-        <groupId>org.eclipse.lyo.server</groupId>
-        <artifactId>oslc-ui-model</artifactId>
-        <version>${v.lyo}</version>
-      </dependency>
-      <dependency>
         <groupId>org.eclipse.lyo.trs</groupId>
         <artifactId>trs-server</artifactId>
         <version>${v.lyo}</version>

@@ -57,6 +57,7 @@ Older entries retain their original labels and dates; named links resolve to the
 - Dependency to deprecated oslc4j-json4j-provider
 - TRS Client no longer depends on Eclipse RDF4J. Helper methods for RDF4J were also removed.
 - Any mentions of `lyo-releases` or `lyo-snapshots`. Use Maven Central only.
+- 🧨 `org.eclipse.lyo.server:oslc-ui-model` module was removed. The OSLC UI project is archived and the HTMX-based approach introduced by Lyo Designer replaces it. See [lyo.oslc-ui#369](https://github.com/eclipse-lyo/lyo.oslc-ui/pull/369) and [lyo.designer#323](https://github.com/eclipse-lyo/lyo.designer/pull/323).
 
 ### Fixed
 
