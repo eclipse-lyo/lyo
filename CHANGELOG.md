@@ -11,7 +11,7 @@ Older entries retain their original labels and dates; named links resolve to the
 ### Security
 
 - **CVE-2026-18918** A vulnerability was discovered in Eclipse Lyo 6.0.0 and earlier versions, where the AbstractAdapterCredentialsFilter could be misused to bypass authentication when used in 2-legged OAuth flows. This release fixes the issue.
-- 🔒️ Apache Jena dependency was updated from v4.8 to v4.10. Some changes have a breaking nature. **Addresses [CVE CVE-2023-32200](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-32200)** 
+- 🔒️ Apache Jena dependency was updated from version 4.8 to 6.4. Some changes have a breaking nature. **Addresses [CVE CVE-2023-32200](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-32200)** 
 - Apache Commons Lang 1 dependency was removed in favour of Apache Commons Lang 3. **Addresses [CVE-2025-48924](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2025-48924)**
 
 ### Added
